@@ -2,7 +2,7 @@ const { analyze } = require('../analyzer.js');
 
 // Rule-based analysis always runs. If GEMINI_API_KEY is set on the server,
 // Gemini adds a plain-language second opinion. The key never reaches the browser.
-const MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+const MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 
 async function geminiOpinion(text, result) {
   const key = process.env.GEMINI_API_KEY;
@@ -16,8 +16,8 @@ async function geminiOpinion(text, result) {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 400, temperature: 0.2 } }),
-        signal: AbortSignal.timeout(8000)
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 400, temperature: 0.2, thinkingConfig: { thinkingBudget: 0 } } }),
+        signal: AbortSignal.timeout(4500)
       });
       if (!r.ok) { errs.push(model + ' HTTP ' + r.status); continue; }
       const j = await r.json();
