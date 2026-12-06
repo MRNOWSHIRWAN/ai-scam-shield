@@ -13,7 +13,7 @@ Built for PromptWars x Sphoorthy: "AI Scam Shield: Detect, Explain & Prevent Dig
 Every verdict lists the evidence it saw and why it matters, then gives safer-decision steps tailored to the risk level (including India's 1930 helpline and cybercrime.gov.in).
 
 ## AI layer
-The rule engine always runs and works offline. If `GEMINI_API_KEY` is set on the server, Gemini adds a short plain-language second opinion. The key stays server-side. Without it the app still works fully and hides the AI box.
+The rule engine always runs and is the default. The Gemini second opinion is opt-in: the user must tick a box that says their text (up to 4,000 characters, with emails, phone numbers, long numbers and OTP-style codes masked on a best-effort basis) goes to Google's Gemini API. Nothing is sent to Gemini otherwise. If `GEMINI_API_KEY` is set on the server the option works; the key stays server-side. The app does not store submissions.
 
 ## Limits
 Pattern-based detection can miss novel scams and can flag odd but legitimate messages. It does not browse the linked site or check domain age. Treat results as guidance, not proof.
