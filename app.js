@@ -18,7 +18,7 @@
     $('label').textContent = r.label;
     $('summary').textContent = r.summary;
     var ai = $('ai');
-    if (r.aiOpinion) { ai.hidden = false; $('aitext').textContent = r.aiOpinion; } else ai.hidden = true;
+    if (r.aiOpinion) { ai.hidden = false; $('aitext').textContent = r.aiOpinion; } else if (r.aiRequested && !r.aiUsed) { ai.hidden = false; $('aitext').textContent = 'The AI second opinion was unavailable. The rule-based result above still applies.'; } else ai.hidden = true;
     var sl = $('signals'); sl.textContent = '';
     if (!r.signals.length) { var li = document.createElement('li'); li.textContent = 'No known scam patterns matched.'; sl.appendChild(li); }
     r.signals.forEach(function (s) {
@@ -40,7 +40,7 @@
     if (!text.trim()) { input.focus(); return; }
     go.disabled = true; go.textContent = 'Analysing…';
     try {
-      var res = await fetch('api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }) });
+      var res = await fetch('api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, ai: $('ai').checked }) });
       if (!res.ok) throw new Error('api ' + res.status);
       render(await res.json());
     } catch (e) {
