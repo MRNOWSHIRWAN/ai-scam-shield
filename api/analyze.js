@@ -16,10 +16,11 @@ async function geminiOpinion(text, result) {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 400, temperature: 0.2, thinkingConfig: { thinkingBudget: 0 } } }),
-        signal: AbortSignal.timeout(4500)
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 400, temperature: 0.2 } }),
+        signal: AbortSignal.timeout(5000)
       });
-      if (!r.ok) { errs.push(model + ' HTTP ' + r.status); continue; }
+      if (!r.ok) { let m = ''; try { m = (await r.text()).replace(/\s+/g, ' ').slice(0, 160); } catch (e) {}
+      errs.push(model + ' HTTP ' + r.status + ' ' + m); continue; }
       const j = await r.json();
       const t = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts &&
         j.candidates[0].content.parts.map((p) => p.text || '').join('').trim();
