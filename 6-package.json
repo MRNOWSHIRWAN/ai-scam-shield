@@ -1,0 +1,7 @@
+{
+  "name": "ai-scam-shield",
+  "version": "1.0.0",
+  "description": "Detect, explain and prevent digital scams: phishing messages, fake offers, suspicious links and emails.",
+  "license": "MIT",
+  "scripts": { "test": "node --test analyzer.test.js", "start": "node server.js" }
+}

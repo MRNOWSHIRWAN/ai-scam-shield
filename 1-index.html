@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Scam Shield: Detect, Explain & Prevent Digital Scams</title>
+<meta name="description" content="Paste a suspicious message, email, link or offer. Get a risk score, the reasons, and clear safe next steps.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🛡️ AI Scam Shield</h1>
+    <p class="tag">Paste anything suspicious. Get a risk verdict, the reasons, and what to do next.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <label for="input">Message, email, link or offer</label>
+    <textarea id="input" rows="8" placeholder="Paste an SMS, WhatsApp message, email (with From: line if you have it), website link or job offer here…"></textarea>
+    <div class="row">
+      <button id="go" type="button">Analyse</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+      <span class="hint">Nothing is stored. Analysis runs on the server and in your browser.</span>
+    </div>
+    <div class="samples">
+      <span>Try an example:</span>
+      <button type="button" class="chip" data-s="0">Bank KYC SMS</button>
+      <button type="button" class="chip" data-s="1">Prize email</button>
+      <button type="button" class="chip" data-s="2">Digital arrest call</button>
+      <button type="button" class="chip" data-s="3">Fake PayPal link</button>
+      <button type="button" class="chip" data-s="4">Normal message</button>
+    </div>
+  </section>
+
+  <section id="result" class="card" hidden aria-live="polite">
+    <div id="verdict" class="verdict">
+      <div class="meter"><div id="bar"></div></div>
+      <div><div id="score" class="score"></div><div id="label" class="label"></div></div>
+    </div>
+    <p id="summary" class="summary"></p>
+    <div id="ai" class="ai" hidden><strong>AI second opinion:</strong> <span id="aitext"></span></div>
+    <h2>Why it looks this way</h2>
+    <ul id="signals" class="signals"></ul>
+    <h2>What to do now</h2>
+    <ul id="guidance" class="guidance"></ul>
+    <p class="disclaimer">This tool spots common scam patterns. It cannot prove a message is safe or guilty. When in doubt, contact the organisation through its official app or website. In India, report fraud at cybercrime.gov.in or call 1930.</p>
+  </section>
+</main>
+<script src="analyzer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
