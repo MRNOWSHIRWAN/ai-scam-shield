@@ -35,3 +35,7 @@ ul{padding-left:0;list-style:none;margin:0}
 .guidance li::before{content:"✔";position:absolute;left:0;color:#38bdf8}
 .disclaimer{font-size:.8rem;color:#94a3b8;margin-top:18px}
 @media(max-width:480px){.verdict{flex-direction:column;align-items:flex-start}}
+.warn{margin:10px 0 0;padding:8px 12px;background:#422006;border:1px solid #b45309;border-radius:8px;color:#fde68a;font-size:.9rem}
+.optin{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:#cbd5e1;margin-top:12px}
+.optin input{margin-top:4px;width:18px;height:18px;flex:none}
+.hint{margin:12px 0 0}
