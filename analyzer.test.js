@@ -52,3 +52,24 @@ test('score bounded', () => {
   const r = analyze('URGENT otp password gift card lottery arrest bitcoin http://1.2.3.4 click here dear customer');
   assert.ok(r.score <= 100 && r.score >= 45);
 });
+
+test('default API path never calls Gemini; opt-in does, with redaction', async () => {
+  process.env.GEMINI_API_KEY = 'test-key';
+  const handler = require('./api/analyze.js');
+  let calls = []; const realFetch = global.fetch;
+  global.fetch = async (url, opts) => { calls.push(JSON.parse(opts.body).contents[0].parts[0].text);
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'looks like a scam' }] } }] }) }; };
+  const run = async (body) => { let out; await handler({ method: 'POST', body }, { setHeader() {}, status() { return this; }, json(o) { out = o; } }); return out; };
+  try {
+    const msg = 'URGENT share your OTP 482913, card 4111 1111 1111 1111, mail me@x.com';
+    let r = await run({ text: msg });
+    assert.strictEqual(calls.length, 0); assert.strictEqual(r.aiUsed, false); assert.strictEqual(r.aiRequested, false);
+    r = await run({ text: msg, ai: false });
+    assert.strictEqual(calls.length, 0);
+    r = await run({ text: msg, ai: 'yes' });
+    assert.strictEqual(calls.length, 0);
+    r = await run({ text: msg, ai: true });
+    assert.strictEqual(calls.length, 1); assert.strictEqual(r.aiUsed, true);
+    assert.ok(!/482913|4111|me@x\.com/.test(calls[0]), 'sensitive values must be masked');
+  } finally { global.fetch = realFetch; delete process.env.GEMINI_API_KEY; }
+});
