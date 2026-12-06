@@ -18,11 +18,13 @@
   <section class="card">
     <label for="input">Message, email, link or offer</label>
     <textarea id="input" rows="8" placeholder="Paste an SMS, WhatsApp message, email (with From: line if you have it), website link or job offer here…"></textarea>
+    <p class="warn">Do not paste OTPs, passwords, card numbers or personal details. Replace them with XXXX first.</p>
+    <label class="optin"><input type="checkbox" id="ai"> Also get an AI second opinion. This sends your text (up to 4,000 characters) to Google's Gemini API, which handles it under Google's terms. Off by default.</label>
     <div class="row">
       <button id="go" type="button">Analyse</button>
       <button id="clear" type="button" class="ghost">Clear</button>
-      <span class="hint">Nothing is stored. Analysis runs on the server and in your browser.</span>
     </div>
+    <p class="hint" id="privacy">Rule checks run on our server and in your browser. We do not save your text. Nothing goes to Google unless you tick the box above.</p>
     <div class="samples">
       <span>Try an example:</span>
       <button type="button" class="chip" data-s="0">Bank KYC SMS</button>
